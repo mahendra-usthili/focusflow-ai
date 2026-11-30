@@ -80,6 +80,8 @@ async function verifyFirebaseToken(request, env) {
     claims.iss !== `https://securetoken.google.com/${projectId}` ||
     typeof claims.sub !== "string" ||
     !claims.sub ||
+    typeof claims.exp !== "number" ||
+    typeof claims.iat !== "number" ||
     claims.exp <= now ||
     claims.iat > now + 60
   ) {
@@ -223,12 +225,14 @@ async function callGemini(env, messages, isPlan) {
 }
 
 async function handleAiRequest(request, env, origin, isPlan) {
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > MAX_BODY_BYTES) return jsonResponse({ error: "REQUEST_TOO_LARGE" }, 413, origin);
+  const rawBody = await request.text();
+  if (encoder.encode(rawBody).byteLength > MAX_BODY_BYTES) {
+    return jsonResponse({ error: "REQUEST_TOO_LARGE" }, 413, origin);
+  }
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return jsonResponse({ error: "INVALID_JSON" }, 400, origin);
   }
