@@ -2,7 +2,7 @@ import { auth } from '../firebase/firebase';
 
 /**
  * FocusFlow AI Service Layer
- * All Groq requests go through the existing backend. The Groq key is never sent to the browser.
+ * Gemini/Groq requests go through a secure authenticated backend. Provider keys never reach the browser.
  */
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
@@ -157,7 +157,7 @@ export const getErrorMessage = (error) => {
   switch (error.message) {
     case 'GROQ_NOT_CONFIGURED':
     case 'BACKEND_NOT_CONFIGURED':
-      return 'The AI backend is not configured yet. Set VITE_API_BASE_URL in GitHub Actions and store GROQ_API_KEY only on the backend.';
+      return 'The AI backend is not configured yet. Set VITE_API_BASE_URL and store your Gemini or Groq API key only as a backend secret.';
     case 'UNAUTHORIZED':
       return 'Your sign-in session is missing or expired. Please sign in again.';
     case 'INVALID_PROVIDER_KEY':
