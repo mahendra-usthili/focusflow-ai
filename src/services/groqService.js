@@ -1,3 +1,5 @@
+import { auth } from '../firebase/firebase';
+
 /**
  * FocusFlow AI Service Layer
  * All Groq requests go through the existing backend. The Groq key is never sent to the browser.
