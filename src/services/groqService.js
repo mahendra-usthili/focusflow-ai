@@ -149,7 +149,7 @@ export const getErrorMessage = (error) => {
   switch (error.message) {
     case 'GROQ_NOT_CONFIGURED':
     case 'BACKEND_NOT_CONFIGURED':
-      return 'The AI backend is not configured yet. Configure the backend URL and Groq secret.';
+      return 'The AI backend is not configured yet. Set VITE_API_BASE_URL in GitHub Actions and store GROQ_API_KEY only on the backend.';
     case 'INVALID_API_KEY':
     case 'UNAUTHORIZED':
       return 'The AI service rejected its credentials. Check the Groq key in your backend secret store.';
