@@ -194,7 +194,7 @@ const AIPanel = () => {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder={configured ? "Ask your AI coach anything..." : "Configure VITE_GROQ_API_KEY to start..."}
+                  placeholder={configured ? "Ask your AI coach anything..." : "Configure the secure AI backend URL to start..."}
                   disabled={!configured || isStreaming}
                   rows={1}
                   className="w-full bg-dark-50 dark:bg-dark-800 border border-dark-200 dark:border-dark-700 text-dark-900 dark:text-white rounded-2xl py-3.5 pl-4 pr-14 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all resize-none text-sm leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
@@ -229,7 +229,7 @@ const AIPanel = () => {
               <p className="text-[10px] text-center text-dark-400 mt-2.5 font-medium">
                 {configured
                   ? 'AI responses may not always be accurate · Press Enter to send'
-                  : 'Get a free API key at console.groq.com'}
+                  : 'Connect the secure AI backend to enable responses'}
               </p>
             </div>
           </motion.div>
