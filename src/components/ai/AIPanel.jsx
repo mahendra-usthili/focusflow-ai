@@ -115,7 +115,7 @@ const AIPanel = () => {
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <div className={`w-1.5 h-1.5 rounded-full ${configured ? 'bg-emerald-500 animate-pulse' : 'bg-dark-400'}`} />
                     <p className="text-[10px] uppercase tracking-widest text-dark-500 font-semibold">
-                      {configured ? 'Groq · LLaMA 3.3' : 'Not Configured'}
+                      {configured ? 'AI Backend · Connected' : 'Not Configured'}
                     </p>
                   </div>
                 </div>
