@@ -43,9 +43,15 @@ async function postJson(url, payload, signal) {
   signal?.addEventListener('abort', abort, { once: true });
 
   try {
+    const user = auth.currentUser;
+    if (!user) throw new Error('UNAUTHORIZED');
+    const idToken = await user.getIdToken();
     const response = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -150,9 +156,10 @@ export const getErrorMessage = (error) => {
     case 'GROQ_NOT_CONFIGURED':
     case 'BACKEND_NOT_CONFIGURED':
       return 'The AI backend is not configured yet. Set VITE_API_BASE_URL in GitHub Actions and store GROQ_API_KEY only on the backend.';
-    case 'INVALID_API_KEY':
     case 'UNAUTHORIZED':
-      return 'The AI service rejected its credentials. Check the Groq key in your backend secret store.';
+      return 'Your sign-in session is missing or expired. Please sign in again.';
+    case 'INVALID_PROVIDER_KEY':
+      return 'The AI provider rejected its API key. Check the Gemini or Groq secret on your backend.';
     case 'RATE_LIMIT':
       return 'You have hit the AI rate limit. Please wait a moment and try again.';
     case 'REQUEST_CANCELLED':
