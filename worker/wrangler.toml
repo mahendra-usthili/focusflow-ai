@@ -6,6 +6,5 @@ workers_dev = true
 
 [vars]
 FIREBASE_PROJECT_ID = "focusflow-ai-782b7"
-AI_PROVIDER = "groq"
 GROQ_MODEL = "openai/gpt-oss-20b"
 GEMINI_MODEL = "gemini-3.8-flash"
