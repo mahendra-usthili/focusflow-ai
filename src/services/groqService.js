@@ -3,12 +3,12 @@
  * All Groq requests go through the existing backend. The Groq key is never sent to the browser.
  */
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
 const CHAT_ENDPOINT = `${API_BASE_URL}/api/ai/chat`;
 const PLAN_ENDPOINT = `${API_BASE_URL}/api/ai/plan`;
 const TIMEOUT_MS = 30000;
 
-export const isGroqConfigured = () => /^https:\\/\\//i.test(API_BASE_URL);
+export const isGroqConfigured = () => API_BASE_URL.startsWith('https://');
 
 const SYSTEM_PROMPT = `You are FocusFlow AI — a premium, intelligent productivity coach built into the FocusFlow AI Suite.
 
