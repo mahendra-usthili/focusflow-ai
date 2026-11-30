@@ -3,12 +3,12 @@
  * All Groq requests go through the existing backend. The Groq key is never sent to the browser.
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
-const CHAT_ENDPOINT = `${API_BASE_URL}/ai/chat`;
-const PLAN_ENDPOINT = `${API_BASE_URL}/ai/plan`;
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\\/+$/, '');
+const CHAT_ENDPOINT = `${API_BASE_URL}/api/ai/chat`;
+const PLAN_ENDPOINT = `${API_BASE_URL}/api/ai/plan`;
 const TIMEOUT_MS = 30000;
 
-export const isGroqConfigured = () => Boolean(API_BASE_URL);
+export const isGroqConfigured = () => /^https:\\/\\//i.test(API_BASE_URL);
 
 const SYSTEM_PROMPT = `You are FocusFlow AI — a premium, intelligent productivity coach built into the FocusFlow AI Suite.
 
@@ -66,6 +66,7 @@ async function postJson(url, payload, signal) {
 }
 
 export const sendMessageToGroq = async (messages, context = null, onChunk, signal) => {
+  if (!isGroqConfigured()) throw new Error('BACKEND_NOT_CONFIGURED');
   const apiMessages = [
     { role: 'system', content: SYSTEM_PROMPT + (context ? `\\n\\n--- CURRENT USER CONTEXT ---\\n${JSON.stringify(context)}\\n--- END CONTEXT ---` : '') },
     ...messages.map(m => ({ role: m.role === 'ai' ? 'assistant' : m.role, content: m.content })),
@@ -105,6 +106,7 @@ export const buildUserContext = (tasks = [], sessions = [], goals = []) => {
 };
 
 export const generateDailyPlan = async (tasks, focusSessions, goals, preferences = null) => {
+  if (!isGroqConfigured()) throw new Error('BACKEND_NOT_CONFIGURED');
   const context = buildUserContext(tasks, focusSessions, goals);
   const prefs = preferences || {
     wakeUpTime: '07:00', sleepTime: '23:00', focusDuration: 50,
