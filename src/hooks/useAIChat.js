@@ -7,7 +7,7 @@ const INITIAL_MESSAGE = {
   role: 'ai',
   content: isGroqConfigured()
     ? "Hi there! 👋 I'm your **FocusFlow AI Coach**, powered by Groq's lightning-fast LLaMA model.\n\nI can help you **prioritize tasks**, plan **focus sessions**, review your **goals**, and keep you **motivated**. What would you like to work on today?"
-    : "Hi there! 👋 I'm your **FocusFlow AI Coach**.\n\nTo enable AI responses, add your `VITE_GROQ_API_KEY` to the `.env` file and restart the dev server. Get a free key at **console.groq.com**.",
+    : "Hi there! 👋 I'm your **FocusFlow AI Coach**.\n\nTo enable AI responses, connect your existing HTTPS backend and set `VITE_API_BASE_URL` in GitHub Actions variables. Keep the Groq API key on the backend only.",
 };
 
 export const useAIChat = () => {
