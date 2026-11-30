@@ -1,12 +1,6 @@
 name: Deploy FocusFlow AI API
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "worker/**"
-      - ".github/workflows/deploy-ai-worker.yml"
   workflow_dispatch:
 
 permissions:
